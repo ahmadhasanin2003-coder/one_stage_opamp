@@ -1,0 +1,38 @@
+#
+# OPTION COMMAND FILE created by Cadence Quantus Extraction Version 21.1.0-p101 from CCL
+#
+capacitance \
+	 -decoupling_factor 1.0 \
+	 -ground_net "gnd"
+extract \
+	 -selection "all" \
+	 -type "c_only_decoupled"
+extraction_setup \
+	 -macro_cells_type "default" \
+	 -net_name_space "LAYOUT"
+input_db -type assura \
+	 -design_cell_name "one_stage_opamp_new layout one_stage" \
+	 -directory_name "/home/ahmadhasan24elbea208/Desktop/inverter" \
+	 -format "DFII" \
+	 -run_name "one_stage_opamp_new"
+log_file \
+	 -file_name "/home/ahmadhasan24elbea208/Desktop/inverter/qrc.one_stage_opamp_new.log"
+output_db -type extracted_view \
+	 -cap_component "pcapacitor" \
+	 -cap_property_name "c" \
+	 -enable_cellview_check false \
+	 -include_cap_model "false" \
+	 -include_parasitic_cap_model "false" \
+	 -include_parasitic_res_model "comment" \
+	 -include_res_model "false" \
+	 -view_name "av_extracted"
+output_setup \
+	 -directory_name "/home/ahmadhasan24elbea208/Desktop/inverter" \
+	 -temporary_directory_name "one_stage_opamp_new"
+process_technology \
+	 -technology_corner \
+		"default" \
+	 -technology_library_file "/home/cadence/FOUNDRY/analog/90nm/assura_tech.lib" \
+	 -technology_name "gpdk090"
+
+
